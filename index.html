@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Andrei Nario | Web Dev Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070b14;
+            --surface: #0d1424;
+            --surface2: #111827;
+            --border: rgba(255,255,255,0.07);
+            --border-bright: rgba(99,179,237,0.35);
+            --blue: #63b3ed;
+            --violet: #a78bfa;
+            --teal: #2dd4bf;
+            --gold: #fbbf24;
+            --green: #4ade80;
+            --red: #f87171;
+            --text: #e2e8f0;
+            --text-dim: #64748b;
+            --text-mid: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 100; opacity: 0.4;
+        }
+
+        .glow-1, .glow-2, .glow-3 {
+            position: fixed; border-radius: 50%; filter: blur(120px);
+            pointer-events: none; z-index: 0;
+        }
+        .glow-1 { width: 600px; height: 600px; top: -200px; left: -150px; background: radial-gradient(circle, rgba(99,179,237,0.08) 0%, transparent 70%); }
+        .glow-2 { width: 500px; height: 500px; bottom: 10%; right: -100px; background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%); }
+        .glow-3 { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(45,212,191,0.04) 0%, transparent 70%); }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.2rem 3rem;
+            background: rgba(7,11,20,0.75);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--blue), var(--violet));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text-mid); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.5px; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--blue); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 8rem 2rem 4rem; position: relative; z-index: 1;
+        }
+        .hero-inner { text-align: center; max-width: 700px; }
+        .hero-badge {
+            display: inline-block; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--teal); border: 1px solid rgba(45,212,191,0.3);
+            padding: 0.3rem 1rem; border-radius: 100px; margin-bottom: 1.8rem;
+            background: rgba(45,212,191,0.05);
+        }
+        .hero h1 {
+            font-family: 'Syne', sans-serif; font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800; line-height: 1.05;
+            background: linear-gradient(160deg, #fff 30%, var(--blue) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1.2rem;
+        }
+        .hero-sub { font-size: 1.05rem; color: var(--text-mid); margin-bottom: 0.6rem; }
+        .hero-bio { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 2.5rem; }
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+        .chip { font-size: 0.75rem; padding: 0.35rem 0.9rem; border-radius: 100px; border: 1px solid var(--border); background: var(--surface); color: var(--text-mid); }
+
+        /* LAYOUT */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+        section { padding: 6rem 0; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0; }
+
+        .section-eyebrow { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--blue); margin-bottom: 0.6rem; }
+        .section-heading { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 0.5rem; }
+        .section-desc { color: var(--text-dim); font-size: 0.95rem; max-width: 480px; }
+
+        /* PERIOD GROUPS */
+        .period-group { margin-top: 3rem; }
+        .period-label {
+            font-family: 'Syne', sans-serif; font-size: 0.68rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .period-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+        .period-label.prelims { color: var(--gold); }
+        .period-label.midterms { color: var(--teal); }
+        .period-label.finals { color: var(--violet); }
+
+        /* PROJECT GRID */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+
+        .project-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+            padding: 1.6rem; text-decoration: none; color: inherit;
+            display: flex; flex-direction: column;
+            transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275), border-color 0.3s, box-shadow 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .project-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(99,179,237,0.04) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .project-card:hover { transform: translateY(-6px); border-color: var(--border-bright); box-shadow: 0 20px 50px rgba(99,179,237,0.08); }
+        .project-card:hover::before { opacity: 1; }
+
+        .card-tag { font-size: 0.63rem; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.9rem; font-weight: 600; }
+        .tag-gold { color: var(--gold); }
+        .tag-teal { color: var(--teal); }
+        .tag-violet { color: var(--violet); }
+
+        .project-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .project-card p { font-size: 0.86rem; color: var(--text-dim); flex: 1; line-height: 1.6; }
+
+        .points-badge {
+            margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.7rem; color: var(--text-dim); letter-spacing: 1px;
+        }
+        .points-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-bright); }
+
+        .view-link { margin-top: 1.2rem; font-size: 0.8rem; color: var(--blue); display: flex; align-items: center; gap: 0.3rem; }
+        .no-link { margin-top: 1.2rem; font-size: 0.78rem; color: var(--text-dim); font-style: italic; }
+
+        /* STATUS BADGE */
+        .status-badge {
+            position: absolute; top: 1.2rem; right: 1.2rem;
+            font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase;
+            padding: 0.2rem 0.55rem; border-radius: 100px;
+        }
+        .status-done { background: rgba(74,222,128,0.1); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+        .status-missing { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+
+        /* LECTURE ACCORDION */
+        .lecture-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 3rem; }
+
+        .lecture-item {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden; transition: border-color 0.3s;
+        }
+        .lecture-item.open { border-color: var(--border-bright); }
+
+        .lecture-btn {
+            width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+            padding: 1.3rem 1.8rem; display: flex; align-items: center; justify-content: space-between;
+            gap: 1rem; color: var(--text);
+        }
+        .lecture-btn:hover .lbtn-title { color: var(--blue); }
+
+        .lbtn-left { display: flex; align-items: center; gap: 1.2rem; }
+        .lbtn-num { font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: var(--text-dim); min-width: 30px; }
+        .lbtn-title { font-family: 'Syne', sans-serif; font-size: 0.98rem; font-weight: 600; transition: color 0.2s; }
+        .lbtn-tag { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 100px; border: 1px solid var(--border); color: var(--text-dim); }
+        .lbtn-arrow { font-size: 1rem; color: var(--text-dim); transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275), color 0.2s; flex-shrink: 0; }
+        .lecture-item.open .lbtn-arrow { transform: rotate(180deg); color: var(--blue); }
+
+        .lecture-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1); }
+        .lecture-body-inner { padding: 0 1.8rem 1.8rem; border-top: 1px solid var(--border); }
+        .lecture-section { margin-top: 1.4rem; }
+        .lecture-section h4 { font-family: 'Syne', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 0.7rem; }
+        .lecture-section p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+
+        .lecture-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+        .lecture-bullets li { font-size: 0.875rem; color: var(--text-mid); display: flex; align-items: flex-start; gap: 0.7rem; }
+        .lecture-bullets li::before { content: '→'; color: var(--blue); flex-shrink: 0; margin-top: 1px; font-size: 0.8rem; }
+
+        .code-block {
+            margin-top: 0.8rem; background: var(--bg); border: 1px solid var(--border);
+            border-radius: 10px; padding: 1rem 1.2rem;
+            font-family: 'Courier New', monospace; font-size: 0.78rem;
+            color: var(--teal); line-height: 1.7; white-space: pre; overflow-x: auto;
+        }
+
+        /* LEGEND */
+        .legend { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--text-dim); }
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* FOOTER */
+        footer { border-top: 1px solid var(--border); text-align: center; padding: 2.5rem; color: var(--text-dim); font-size: 0.82rem; position: relative; z-index: 1; }
+
+        @media (max-width: 640px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { gap: 1.2rem; }
+            .lbtn-tag { display: none; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="glow-3"></div>
+
+    <nav>
+        <div class="nav-logo">LN</div>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#lectures">Lectures</a></li>
+            <li><a href="Developers_Page.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">BS Information Technology · UE Manila</div>
+            <h1>Luis Andrei Nario</h1>
+            <p class="hero-sub">Developer &amp; IT Student from Tondo, Manila</p>
+            <p class="hero-bio">Building web systems that help people — one semester at a time.</p>
+            <div class="hero-chips">
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">CSS Grid</span>
+                <span class="chip">Bootstrap</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+            <p class="section-eyebrow">Work</p>
+            <h2 class="section-heading">Project Showcase</h2>
+            <p class="section-desc">All coursework outputs — Prelims, Midterms, and Finals.</p>
+
+            <div class="legend">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> File linked &amp; working</div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> Needs file to be added</div>
+            </div>
+
+            <!-- PRELIMS -->
+            <div class="period-group">
+                <div class="period-label prelims">Prelims Activities — 6 pts</div>
+                <div class="project-grid">
+                    <a href="Developers_Page.html" class="project-card">
+                        <span class="status-badge status-done">✓ Linked</span>
+                        <div class="card-tag tag-gold">Prelim Activity 2 · 2pts</div>
+                        <h3>Web Developer's Page</h3>
+                        <p>A personal introduction page with biography, education, hobbies, and skill tags built using semantic HTML tags.</p>
+                        <span class="view-link">View Page →</span>
+                    </a>
+                    <a href="category.html" class="project-card">
+                        <span class="status-badge status-done">✓ Linked</span>
+                        <div class="card-tag tag-gold">Prelim Exam · 2pts</div>
+                        <h3>Furniture Sale</h3>
+                        <p>An e-commerce product page featuring sale pricing, product cards, and a detail/description view for appliances.</p>
+                        <span class="view-link">View Store →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MIDTERMS -->
+            <div class="period-group" style="margin-top:2.5rem;">
+                <div class="period-label midterms">Midterms Activities — 10 pts</div>
+                <div class="project-grid">
+                    <a href="index-1.html" class="project-card">
+                        <span class="status-badge status-done">✓ Linked</span>
+                        <div class="card-tag tag-teal">Midterm Exam Individual · 2pts</div>
+                        <h3>The Bar Menu Lounge</h3>
+                        <p>A restaurant menu layout structured with semantic HTML headings and lists for each course category.</p>
+                        <span class="view-link">View Menu →</span>
+                    </a>
+                    <a href="MidExam.html" class="project-card">
+                        <span class="status-badge status-done">✓ Linked</span>
+                        <div class="card-tag tag-teal">Midterm Exam Group · 3pts</div>
+                        <h3>Western Zodiac — Informative Page</h3>
+                        <p>An academic informative page on zodiac signs, history, elements, and cultural context. Tables, lists, and images included.</p>
+                        <span class="view-link">Read More →</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FINALS -->
+            <div class="period-group" style="margin-top:2.5rem;">
+                <div class="period-label finals">Finals Activities — 7 pts</div>
+                <div class="project-grid">
+                    <a href="FinAct2.html" class="project-card">
+                        <span class="status-badge status-done">✓ Linked</span>
+                        <div class="card-tag tag-violet">Final Activity 2 · 2pts</div>
+                        <h3>Admission Form</h3>
+                        <p>A university personal data sheet built with CSS Grid, covering student details, family info, legal status, and civil status.</p>
+                        <span class="view-link">Open Form →</span>
+                    </a>
+                    <div class="project-card" style="cursor:default; opacity:0.6;">
+                        <span class="status-badge status-missing">⚠ Not Yet Added</span>
+                        <div class="card-tag tag-violet">Final Project · 5pts</div>
+                        <h3>Final Project</h3>
+                    
+                        <span class="link"> https://luisandrei-08.github.io/Final_Project/</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- LECTURE VAULT -->
+    <section id="lectures">
+        <div class="container">
+            <p class="section-eyebrow">Knowledge Vault</p>
+            <h2 class="section-heading">Lecture Notes</h2>
+            <p class="section-desc">Course topics from Lect2 to Lect7 — click each to expand.</p>
+
+            <div class="lecture-grid">
+
+                <!-- L2 -->
+                <div class="lecture-item" id="l2">
+                    <button class="lecture-btn" onclick="toggleLecture('l2')">
+                        <div class="lbtn-left">
+                            <span class="lbtn-num">L2</span>
+                            <span class="lbtn-title">Lecture 2: HTML Structures</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;">
+                            <span class="lbtn-tag">Foundation</span>
+                            <span class="lbtn-arrow">▾</span>
+                        </div>
+                    </button>
+                    <div class="lecture-body">
+                        <div class="lecture-body-inner">
+                            <div class="lecture-section">
+                                <h4>The Explanation</h4>
+                                <p>HTML (HyperText Markup Language) is the skeleton of every web page. This lecture introduces the concept of <strong>document structure</strong> — how a browser reads a file from top to bottom and renders content based on tags. Every HTML page starts with a DOCTYPE declaration and is divided into a <code>&lt;head&gt;</code> (metadata) and a <code>&lt;body&gt;</code> (visible content).</p>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>What This Lecture Contains</h4>
+                                <ul class="lecture-bullets">
+                                    <li><strong>Document anatomy</strong> — DOCTYPE, html, head, body.</li>
+                                    <li><strong>Semantic tags</strong> — header, nav, main, section, article, footer.</li>
+                                    <li><strong>Heading hierarchy</strong> — h1 through h6 and why order matters.</li>
+                                    <li><strong>Block vs. inline elements</strong> — div &amp; p (block) vs. span &amp; a (inline).</li>
+                                </ul>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>Basic Page Structure</h4>
+                                <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main&gt;...&lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L3 -->
+                <div class="lecture-item" id="l3">
+                    <button class="lecture-btn" onclick="toggleLecture('l3')">
+                        <div class="lbtn-left">
+                            <span class="lbtn-num">L3</span>
+                            <span class="lbtn-title">Lecture 3: Tables</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;">
+                            <span class="lbtn-tag">Data</span>
+                            <span class="lbtn-arrow">▾</span>
+                        </div>
+                    </button>
+                    <div class="lecture-body">
+                        <div class="lecture-body-inner">
+                            <div class="lecture-section">
+                                <h4>The Explanation</h4>
+                                <p>Tables are used to display structured, relational data in rows and columns — like a spreadsheet inside a webpage. HTML tables use a nested structure: the outer <code>&lt;table&gt;</code> contains <code>&lt;tr&gt;</code> (table rows), which each contain either <code>&lt;th&gt;</code> (header cells) or <code>&lt;td&gt;</code> (data cells).</p>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>What This Lecture Contains</h4>
+                                <ul class="lecture-bullets">
+                                    <li><strong>Table tags</strong> — table, thead, tbody, tfoot, tr, th, td.</li>
+                                    <li><strong>Spanning</strong> — colspan and rowspan to merge cells.</li>
+                                    <li><strong>Accessibility</strong> — Using scope and caption for screen readers.</li>
+                                </ul>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>Table Example</h4>
+                                <div class="code-block">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Web Dev 1&lt;/td&gt;&lt;td&gt;1.5&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L4 -->
+                <div class="lecture-item" id="l4">
+                    <button class="lecture-btn" onclick="toggleLecture('l4')">
+                        <div class="lbtn-left">
+                            <span class="lbtn-num">L4</span>
+                            <span class="lbtn-title">Lecture 4: List, Links, and Images</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;">
+                            <span class="lbtn-tag">Connectivity</span>
+                            <span class="lbtn-arrow">▾</span>
+                        </div>
+                    </button>
+                    <div class="lecture-body">
+                        <div class="lecture-body-inner">
+                            <div class="lecture-section">
+                                <h4>The Explanation</h4>
+                                <p>This module covers the <em>"Connectivity"</em> of the web. It explains how to build navigation between pages using links, how to display images, and how to organize content into ordered and unordered lists. A significant portion covers <strong>pathing</strong> — relative vs. absolute paths for finding files on a server.</p>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>What This Lecture Contains</h4>
+                                <ul class="lecture-bullets">
+                                    <li><strong>Lists</strong> — ul (unordered / bullets), ol (ordered / numbered), li (list item), nested lists.</li>
+                                    <li><strong>Hyperlinks</strong> — &lt;a href=""&gt; for internal pages, external URLs, and email (mailto:).</li>
+                                    <li><strong>Images</strong> — &lt;img src="" alt=""&gt; with the mandatory alt attribute for accessibility.</li>
+                                    <li><strong>Pathing</strong> — Relative (same folder or ../) vs. Absolute (https://...) paths.</li>
+                                </ul>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>Examples</h4>
+                                <div class="code-block">Unordered list:  &lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;
+Ordered list:    &lt;ol&gt;&lt;li&gt;Step 1&lt;/li&gt;&lt;/ol&gt;
+Link:            &lt;a href="page.html"&gt;Go Here&lt;/a&gt;
+Image:           &lt;img src="photo.jpg" alt="Description"&gt;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L5 -->
+                <div class="lecture-item" id="l5">
+                    <button class="lecture-btn" onclick="toggleLecture('l5')">
+                        <div class="lbtn-left">
+                            <span class="lbtn-num">L5</span>
+                            <span class="lbtn-title">Lecture 5: CSS</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;">
+                            <span class="lbtn-tag">Styling</span>
+                            <span class="lbtn-arrow">▾</span>
+                        </div>
+                    </button>
+                    <div class="lecture-body">
+                        <div class="lecture-body-inner">
+                            <div class="lecture-section">
+                                <h4>The Explanation</h4>
+                                <p>CSS (Cascading Style Sheets) controls the visual presentation of HTML. While HTML defines the structure, CSS defines the look — colors, spacing, fonts, layout, and animations. The "Cascading" means styles flow from parent to child elements, and more specific rules override general ones.</p>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>What This Lecture Contains</h4>
+                                <ul class="lecture-bullets">
+                                    <li><strong>Selectors</strong> — Element, class (.name), ID (#name), and combinator selectors.</li>
+                                    <li><strong>The Box Model</strong> — Content, padding, border, and margin around every element.</li>
+                                    <li><strong>Colors &amp; Typography</strong> — color, background, font-family, font-size, font-weight.</li>
+                                    <li><strong>Layout basics</strong> — display (block, inline, flex), position (relative, absolute, fixed).</li>
+                                    <li><strong>Flexbox</strong> — justify-content, align-items, flex-wrap for modern layouts.</li>
+                                </ul>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>CSS Rule Syntax</h4>
+                                <div class="code-block">selector {
+  property: value;
+}
+
+/* Example */
+h1 {
+  color: #1e90ff;
+  font-size: 2rem;
+  text-align: center;
+}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L6 -->
+                <div class="lecture-item" id="l6">
+                    <button class="lecture-btn" onclick="toggleLecture('l6')">
+                        <div class="lbtn-left">
+                            <span class="lbtn-num">L6</span>
+                            <span class="lbtn-title">Lecture 6: Multimedia and Forms</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;">
+                            <span class="lbtn-tag">Interaction</span>
+                            <span class="lbtn-arrow">▾</span>
+                        </div>
+                    </button>
+                    <div class="lecture-body">
+                        <div class="lecture-body-inner">
+                            <div class="lecture-section">
+                                <h4>The Explanation</h4>
+                                <p>Interaction is the bridge between a static document and a dynamic application. This lecture covers building interfaces that allow users to input their own data — the technology behind the Admission Form (FinAct2). It also covers how to embed video and audio directly in the browser without external plugins.</p>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>What This Lecture Contains</h4>
+                                <ul class="lecture-bullets">
+                                    <li><strong>Form container</strong> — &lt;form&gt; with action and method attributes.</li>
+                                    <li><strong>Input types</strong> — text, email, number, date, password, file.</li>
+                                    <li><strong>Selection controls</strong> — radio buttons, checkboxes, and &lt;select&gt; dropdowns.</li>
+                                    <li><strong>Validation</strong> — required, pattern, min/max attributes.</li>
+                                    <li><strong>Multimedia</strong> — &lt;video&gt; and &lt;audio&gt; tags with controls, autoplay, loop.</li>
+                                </ul>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>Form &amp; Media Examples</h4>
+                                <div class="code-block">Text input:  &lt;input type="text" name="name" required&gt;
+Email:       &lt;input type="email" placeholder="you@mail.com"&gt;
+Radio:       &lt;input type="radio" name="sex" value="Male"&gt;
+Dropdown:    &lt;select&gt;&lt;option&gt;Choice&lt;/option&gt;&lt;/select&gt;
+Video:       &lt;video src="clip.mp4" controls&gt;&lt;/video&gt;
+Audio:       &lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L7 -->
+                <div class="lecture-item" id="l7">
+                    <button class="lecture-btn" onclick="toggleLecture('l7')">
+                        <div class="lbtn-left">
+                            <span class="lbtn-num">L7</span>
+                            <span class="lbtn-title">Lecture 7: Bootstrap</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;">
+                            <span class="lbtn-tag">Framework</span>
+                            <span class="lbtn-arrow">▾</span>
+                        </div>
+                    </button>
+                    <div class="lecture-body">
+                        <div class="lecture-body-inner">
+                            <div class="lecture-section">
+                                <h4>The Explanation</h4>
+                                <p>Bootstrap is a free, open-source CSS framework that gives you a large library of pre-built components and a <strong>12-column grid system</strong>. Instead of writing all your CSS from scratch, you add Bootstrap class names to your HTML and the styling is applied automatically. It is built to be <em>mobile-first</em> — meaning layouts start from the smallest screen and scale up.</p>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>What This Lecture Contains</h4>
+                                <ul class="lecture-bullets">
+                                    <li><strong>Installation</strong> — Linking Bootstrap via CDN in the &lt;head&gt;.</li>
+                                    <li><strong>The Grid</strong> — .container → .row → .col-X divides the page into 12 equal parts.</li>
+                                    <li><strong>Breakpoints</strong> — col-sm, col-md, col-lg, col-xl for responsive behavior.</li>
+                                    <li><strong>Utility classes</strong> — mt-3 (margin-top), p-2 (padding), text-center, d-flex, etc.</li>
+                                    <li><strong>Components</strong> — Navbar, Cards, Buttons, Modals, Badges, Alerts.</li>
+                                </ul>
+                            </div>
+                            <div class="lecture-section">
+                                <h4>Grid Breakdown Example</h4>
+                                <div class="code-block">[12-Column Layout — 2 Equal Halves]
+
+Desktop:  [ col-md-6 (LEFT)  ] [ col-md-6 (RIGHT) ]
+Mobile:   [ col-12 (FULL WIDTH, stacked)            ]
+          [ col-12 (FULL WIDTH, stacked)            ]
+
+Code:
+&lt;div class="row"&gt;
+  &lt;div class="col-md-6"&gt;Left Content&lt;/div&gt;
+  &lt;div class="col-md-6"&gt;Right Content&lt;/div&gt;
+&lt;/div&gt;</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /lecture-grid -->
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Luis Andrei Nario &nbsp;·&nbsp; BS Information Technology · University of the East &nbsp;·&nbsp; Web Development Portfolio</p>
+        <p style="margin-top:0.5rem; font-size:0.75rem; color: var(--text-dim);">⚠ Final Project URL must be hosted (not Google Drive) and linked here and in the About page.</p>
+    </footer>
+
+    <script>
+        function toggleLecture(id) {
+            const item = document.getElementById(id);
+            const body = item.querySelector('.lecture-body');
+            const inner = item.querySelector('.lecture-body-inner');
+            const isOpen = item.classList.contains('open');
+
+            document.querySelectorAll('.lecture-item.open').forEach(el => {
+                el.classList.remove('open');
+                el.querySelector('.lecture-body').style.maxHeight = '0';
+            });
+
+            if (!isOpen) {
+                item.classList.add('open');
+                body.style.maxHeight = inner.scrollHeight + 80 + 'px';
+                setTimeout(() => { item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
+            }
+        }
+    </script>
+</body>
+</html>

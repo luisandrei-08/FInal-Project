@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Data Sheet - FinAct2</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.4; padding: 20px; color: #333; }
+        .form-container { max-width: 900px; margin: auto; border: 1px solid #ccc; padding: 30px; }
+        
+        .header { text-align: center; margin-bottom: 30px; position: relative; }
+        .logo-placeholder { position: absolute; left: 0; top: 0; width: 80px; height: 80px; border: 2px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+        .full-width { grid-column: span 4; }
+        .half-width { grid-column: span 2; }
+        
+        label { display: block; font-size: 0.8rem; font-weight: bold; margin-bottom: 2px; text-transform: uppercase; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select {
+            width: 100%; border: none; border-bottom: 1px solid #000; padding: 4px 0; outline: none;
+        }
+
+        .section-title { font-weight: bold; text-transform: uppercase; border-bottom: 2px solid #000; margin-top: 25px; margin-bottom: 10px; }
+        .checkbox-group { font-size: 0.85rem; }
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        
+        .info-block { margin-top: 10px; }
+        .info-block div { margin-bottom: 8px; display: flex; align-items: flex-end; }
+        .info-block label { width: 150px; margin-bottom: 0; text-transform: none; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <div class="logo-placeholder">LOGO</div>
+        <h2 style="margin: 0;">SAMPLE UNIVERSITY</h2>
+        <p style="margin: 2px 0;">ENROLLMENT SYSTEM</p>
+        <h3 style="margin: 15px 0 0 0;">PERSONAL DATA SHEET</h3>
+        <p style="font-size: 0.8rem; font-style: italic;">(Graduate School, University of the East)</p>
+    </div>
+
+    <div class="row">
+        <div class="half-width"></div>
+        <div class="half-width">
+            <label>Program:</label><input type="text">
+            <label style="margin-top:10px;">Student #:</label><input type="text">
+        </div>
+    </div>
+
+    <div class="row">
+        <div><input type="text"><label>Surname</label></div>
+        <div><input type="text"><label>Given Name</label></div>
+        <div><input type="text"><label>Middle Name</label></div>
+        <div><input type="text"><label>Auxiliary Name (Sr, Jr, I, II)</label></div>
+    </div>
+
+    <div class="section-title">Student Details:</div>
+    
+    <div class="row">
+        <div class="half-width"><label>City Address:</label><input type="text"></div>
+        <div><label>Zip Code:</label><input type="number"></div>
+        <div><label>Tel. No.:</label><input type="tel"></div>
+    </div>
+    
+    <div class="row">
+        <div class="full-width"><label>E-mail Address:</label><input type="email"></div>
+    </div>
+
+    <div class="row">
+        <div class="half-width"><label>Home Address:</label><input type="text"></div>
+        <div><label>Zip Code:</label><input type="number"></div>
+        <div><label>Region:</label><input type="text"></div>
+    </div>
+
+    <div class="row">
+        <div><label>Birthday:</label><input type="date"></div>
+        <div><label>Age:</label><input type="number"></div>
+        <div><label>Birthplace:</label><input type="text"></div>
+        <div><label>Religion:</label><input type="text"></div>
+    </div>
+
+    <div class="row">
+        <div><label>Citizenship:</label><input type="text"></div>
+        <div><label>Sex:</label>
+            <select>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+        <div class="half-width"><label>If Alien, ACR # (see Registrar):</label><input type="text"></div>
+    </div>
+
+    <div class="grid-2-col">
+        <div class="checkbox-group">
+            <label>Legal Status:</label>
+            <input type="checkbox"> Citizen of RP<br>
+            <input type="checkbox"> Permanent Resident<br>
+            <input type="checkbox"> Person granted permission to enter/remain as student<br>
+            <input type="checkbox"> Other visa<br>
+            <input type="checkbox"> Legal status not known
+        </div>
+        <div class="checkbox-group">
+            <label>Civil Status:</label>
+            <input type="radio" name="civil"> Single 
+            <input type="radio" name="civil"> Married<br>
+            <input type="radio" name="civil"> Divorced
+            <input type="radio" name="civil"> Widowed<br>
+            <hr>
+            <input type="checkbox"> Working 
+            <input type="checkbox"> Not working<br>
+            <label>If working, Office Tel #:</label><input type="tel">
+        </div>
+    </div>
+
+    <div class="grid-2-col">
+        <div class="info-block">
+            <div class="section-title" style="font-size: 0.9rem;">Father's Information:</div>
+            <div><label>Surname:</label><input type="text"></div>
+            <div><label>First Name:</label><input type="text"></div>
+            <div><label>Middle Name:</label><input type="text"></div>
+            <div><label>Occupation:</label><input type="text"></div>
+            <div><label>Educational Attainment:</label><input type="text"></div>
+        </div>
+        <div class="info-block">
+            <div class="section-title" style="font-size: 0.9rem;">Mother's Information:</div>
+            <div><label>Surname:</label><input type="text"></div>
+            <div><label>First Name:</label><input type="text"></div>
+            <div><label>Middle Name:</label><input type="text"></div>
+            <div><label>Occupation:</label><input type="text"></div>
+            <div><label>Educational Attainment:</label><input type="text"></div>
+        </div>
+    </div>
+
+    <div class="section-title" style="font-size: 0.9rem;">Guardian's Information: (If Applicable)</div>
+    <div class="grid-2-col">
+        <div class="info-block">
+            <div><label>Surname:</label><input type="text"></div>
+            <div><label>First Name:</label><input type="text"></div>
+        </div>
+        <div class="info-block">
+            <div><label>Address:</label><input type="text"></div>
+            <div><label>Tel. #:</label><input type="tel"></div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
